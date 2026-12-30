@@ -4,6 +4,7 @@
     xmlns:geo3dml="http://www.iheg.cgs.gov.cn/Standard/geo3dml"
     xmlns:gml="http://www.opengis.net/gml/3.2"
     xmlns:se="http://www.opengis.net/se"
+    xmlns:xml="http://www.w3.org/XML/1998/namespace"
     targetNamespace="http://www.iheg.cgs.gov.cn/Standard/geo3dml"
     elementFormDefault="qualified" attributeFormDefault="unqualified" version="1.0">
     <annotation>
@@ -279,28 +280,30 @@
         </annotation>
         <complexContent>
             <extension base="geo3dml:MaterialType">
-                <element name="Metallic" type="geo3dml:DoubleBetween0And1">
-                    <annotation>
-                        <documentation>金属度，一个0到1之间的浮点数，0表示非金属，1表示完全金属。</documentation>
-                    </annotation>
-                </element>
-                <element name="Roughness" type="geo3dml:DoubleBetween0And1">
-                    <annotation>
-                        <documentation>
-                            粗糙度，一个0到1之间的浮点数，0表示非常光滑的表面，反射光会集中形成清晰的高光；而1表示非常粗糙的表面，反射光会被散射，形成较模糊的反射。
-                        </documentation>
-                    </annotation>
-                </element>
-                <element name="SpecularColor" type="geo3dml:Color" minOccurs="0">
-                    <annotation>
-                        <documentation>镜面反射颜色，可选，用于非金属材质的高光颜色。</documentation>
-                    </annotation>
-                </element>
-                <element name="IndexOfRefraction" type="float" minOccurs="0">
-                    <annotation>
-                        <documentation>折射率，仅适用于透明或半透明材质。</documentation>
-                    </annotation>
-                </element>
+                <sequence>
+                    <element name="Metallic" type="geo3dml:DoubleBetween0And1">
+                        <annotation>
+                            <documentation>金属度，一个0到1之间的浮点数，0表示非金属，1表示完全金属。</documentation>
+                        </annotation>
+                    </element>
+                    <element name="Roughness" type="geo3dml:DoubleBetween0And1">
+                        <annotation>
+                            <documentation>
+                                粗糙度，一个0到1之间的浮点数，0表示非常光滑的表面，反射光会集中形成清晰的高光；而1表示非常粗糙的表面，反射光会被散射，形成较模糊的反射。
+                            </documentation>
+                        </annotation>
+                    </element>
+                    <element name="SpecularColor" type="geo3dml:Color" minOccurs="0">
+                        <annotation>
+                            <documentation>镜面反射颜色，可选，用于非金属材质的高光颜色。</documentation>
+                        </annotation>
+                    </element>
+                    <element name="IndexOfRefraction" type="float" minOccurs="0">
+                        <annotation>
+                            <documentation>折射率，仅适用于透明或半透明材质。</documentation>
+                        </annotation>
+                    </element>
+                </sequence>
             </extension>
         </complexContent>
     </complexType>
@@ -318,8 +321,10 @@
                         <documentation>图像文件地址。</documentation>
                     </annotation>
                     <complexType>
-                        <element name="URI" type="anyURI" />
-                        <element name="MimeType" type="string" />
+                        <sequence>
+                            <element name="URI" type="anyURI" />
+                            <element name="MimeType" type="string" />
+                        </sequence>
                     </complexType>
                 </element>
                 <element name="GBSymbol">
@@ -327,21 +332,23 @@
                         <documentation>使用《GB/T958-2015 区域地质图图例》中定义的区填充符号。需要应用程序依据定义实时生成纹理图片。</documentation>
                     </annotation>
                     <complexType>
-                        <element name="Code" type="string">
-                            <annotation>
-                                <documentation>《GB/T958-2015 区域地质图图例》中关于区填充图例代码，如：GOQF010001。</documentation>
-                            </annotation>
-                        </element>
-                        <element name="Stroke" type="geo3dml:Color" default="0.0 0.0 0.0">
-                            <annotation>
-                                <documentation>符号的前景颜色。</documentation>
-                            </annotation>
-                        </element>
-                        <element name="Fill" type="geo3dml:Color" default="0.0 0.0 0.0">
-                            <annotation>
-                                <documentation>符号的填充颜色。</documentation>
-                            </annotation>
-                        </element>
+                        <sequence>
+                            <element name="Code" type="string">
+                                <annotation>
+                                    <documentation>《GB/T958-2015 区域地质图图例》中关于区填充图例代码，如：GOQF010001。</documentation>
+                                </annotation>
+                            </element>
+                            <element name="Stroke" type="geo3dml:Color" default="0.0 0.0 0.0">
+                                <annotation>
+                                    <documentation>符号的前景颜色。</documentation>
+                                </annotation>
+                            </element>
+                            <element name="Fill" type="geo3dml:Color" default="0.0 0.0 0.0">
+                                <annotation>
+                                    <documentation>符号的填充颜色。</documentation>
+                                </annotation>
+                            </element>
+                        </sequence>
                     </complexType>
                 </element>
             </choice>
