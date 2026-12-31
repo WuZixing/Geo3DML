@@ -40,7 +40,7 @@
         <complexContent>
             <extension base="geo3dml:AbstractGeo3DMetadataType">
                 <sequence>
-                    <element name="ProjectInfo">
+                    <element name="ProjectInfo" minOccurs="0">
                         <annotation>
                             <documentation>建模项目信息</documentation>
                         </annotation>
