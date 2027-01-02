@@ -255,8 +255,8 @@
                                         </sequence>
                                     </complexType>
                                 </element>
+                                <attribute name="IndexNo" type="nonNegativeInteger" use="required" />
                             </sequence>
-                            <attribute name="IndexNo" type="nonNegativeInteger" use="required" />
                         </complexType>
                     </element>
                 </sequence>
