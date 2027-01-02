@@ -253,9 +253,9 @@
                                                 </complexType>
                                             </element>
                                         </sequence>
+                                        <attribute name="IndexNo" type="nonNegativeInteger" use="required" />
                                     </complexType>
                                 </element>
-                                <attribute name="IndexNo" type="nonNegativeInteger" use="required" />
                             </sequence>
                         </complexType>
                     </element>
